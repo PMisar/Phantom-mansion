@@ -1,68 +1,41 @@
-// script.js 
+// // script.js 
 window.onload = function () {
-  const startButton = document.getElementById("start-button");
-  const restartButton = document.getElementById("restart-button");
-  const restartButton2 = document.getElementById("restart-button2");
   const backgroundMusic = document.getElementById("background-music");
   const game = new Game();
+  const keys = {
+    arrowleft: "left", a: "left", arrowright: "right", d: "right",
+    arrowup: "jump", w: "jump", " ": "jump",
+  };
+  const held = new Set();
 
-  startButton.addEventListener("click", function () {
-    startGame();
+  function handleKey(event) {
+    const key = event.key.toLowerCase();
+    const action = keys[key];
+    if (!action || game.startScreen.style.display !== "none") return;
+    event.preventDefault();
+    const down = event.type === "keydown";
+    if (down) held.add(key);
+    else held.delete(key);
+    if (action === "jump") {
+      if (down && !event.repeat) game.player.pressJump();
+      if (!down) game.player.releaseJump();
+    } else {
+      // stays true while either key for that direction is held
+      game.input[action] = [...held].some((k) => keys[k] === action);
+    }
+  }
+
+  window.addEventListener("keydown", handleKey);
+  window.addEventListener("keyup", handleKey);
+  window.addEventListener("blur", () => {
+    held.clear();
+    game.input.left = game.input.right = false;
+  });
+
+  document.getElementById("start-button").addEventListener("click", () => {
+    game.start();
     backgroundMusic.play();
   });
-
-  function startGame() {
-    game.start();
-  }
-
-  function handleKeydown(event) {
-    const key = event.key.toLowerCase();
-
-    if (key === "arrowup" || key === "w") {
-      if (!game.player.isJumping) {
-        game.player.velocityY = game.player.jumpStrength;
-        game.player.isJumping = true;
-        event.preventDefault();
-      }
-    }
-
-    if (key === "arrowleft" || key === "a") {
-      game.player.directionX = -1;
-      event.preventDefault();
-    }
-
-    if (key === "arrowright" || key === "d") {
-      game.player.directionX = 1;
-      event.preventDefault();
-    }
-  }
-
-  function handleKeyup(event) {
-    const key = event.key.toLowerCase();
-
-    if ((key === "arrowleft" || key === "a") && game.player.directionX < 0) {
-      game.player.directionX = 0;
-      event.preventDefault();
-    }
-
-    if ((key === "arrowright" || key === "d") && game.player.directionX > 0) {
-      game.player.directionX = 0;
-      event.preventDefault();
-    }
-  } 
-
-  window.addEventListener("keydown", handleKeydown);
-  window.addEventListener("keyup", handleKeyup);
-
-  restartButton.addEventListener("click", function () {
-    restartGame();
-  });
-
-  restartButton2.addEventListener("click", function () {
-    restartGame();
-  });
-
-  function restartGame() {
-    location.reload();
-  }
-}
+  ["restart-button", "restart-button2"].forEach((id) =>
+    document.getElementById(id).addEventListener("click", () => location.reload()));
+};

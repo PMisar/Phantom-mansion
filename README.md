@@ -8,6 +8,7 @@ The game follows a typical platformer game structure. The player can control a c
 In terms of gameplay, the game includes multiple levels and a collectible item that becomes available in the final level.
 
 ## Table of Contents
+
 - [Phantom Mansion](#phantom-mansion)
   - [Table of Contents](#table-of-contents)
   - [Features](#features)
@@ -17,20 +18,24 @@ In terms of gameplay, the game includes multiple levels and a collectible item t
     - [Sources](#sources)
 
 ## Features
+
 - Spooky and immersive gameplay with a Halloween theme.
 - Challenging platform levels that test your agility and precision.
 - Game over and win screens.
 - Keyboard controls for smooth player movement.
 
 ## Getting Started
+
 Follow these instructions to get the project up and running on your local machine.
 
 ### Prerequisites
+
 - Web browser
 
 ### Installation
+
 1. Clone the repository to your local machine.
-   
+
    git clone https://github.com/PMisar/Phantom-mansion.git
 
 ### Sources

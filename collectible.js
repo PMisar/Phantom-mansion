@@ -1,5 +1,5 @@
-// collectible.js
-class Collectible {
+    // collectible.js
+    class Collectible {
     constructor(gameScreen, left, top, width, height, imgSrc) {
         this.left = left;
         this.top = top;
@@ -16,4 +16,4 @@ class Collectible {
         this.element.style.top = `${top}px`;
         this.gameScreen.appendChild(this.element);
     }
-}
+    }
